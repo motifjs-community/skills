@@ -67,6 +67,15 @@ around the expression works). The same holds for `&&`, `{this.method()}`, `switc
 disposing. A branch is rebuilt only when its condition value changes (`Object.is`); in a nested ternary
 the inner branch is kept while the outer value stays the same.
 
+A branch does not have to be JSX: an expression in a branch behaves as if it were written alone in child
+position. `{note.pinned ? this.badge(note) : null}` places what the call returns (a component, or live
+text) and evaluates the call again when a value it read changes; `.map` in a branch builds a live list;
+`&&`, `??`, `||`, an array and `new` follow the same rule. A branch disposes its content when it is left,
+so an instance built outside it (kept in a variable or in `this.childs`) shows only the first time:
+`{open ? this.childs : null}` does not bring the children back. Show and hide the same instance with
+`x-display` / `x-wait`. In development mode `MJX131` warns when a disposed instance is about to be placed
+again.
+
 **Props inside a branch are snapshots.** The branch is built once and kept while the condition value
 stays the same, so a component prop written as a plain expression (`<Content data={state.data} />`,
 `<Badge count={state.n} />`) holds the value from when the branch was built, exactly as outside a
