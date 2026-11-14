@@ -194,6 +194,12 @@
   read it as `Bind<T>`. A single element
   whose class/text is a getter is the cheapest for mutually exclusive one-liners. Consecutive
   `x-display` siblings under one parent are safe.
+- **A ready instance in a branch shows only once.** A ternary, `&&` or `switch` branch disposes its
+  content when it is left and builds it again on the next entry. JSX written inside the branch is
+  fine, but an instance built outside it (kept in a variable or in `this.childs`) cannot be built again:
+  `{open ? this.childs : null}` disposes the children at the first close and the place stays empty
+  afterwards, with nothing thrown. Use `<div x-display={() => open}>{this.childs}</div>` to show and
+  hide the same instance, or create it inside the branch. Development mode warns with `MJX131`.
 - Directives and lifecycle props written on a **function component** tag (`<InfoBar x-display={...} />`,
   `onBuilt`, `x-mounted`, `x-initializing` and the other lifecycle spellings, `initializeComponent`, `ref`) are applied to the root the function returns — the function does not
   forward anything. Class components receive them in the constructor.
