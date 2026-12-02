@@ -36,6 +36,10 @@ leave (also an `x-display` / `x-wait` condition turning back before the leave en
 element in place and plays the enter from the start. The cut `hide()` promise resolves at once and the component
 stays visible. A fragment root's children follow the same rule.
 
+While the document is hidden (a background tab, `document.visibilityState === 'hidden'`) no transition plays,
+since the browser draws no frames there: one that starts ends at once, and a running one ends when the tab is
+hidden. A navigation in a background tab therefore disposes the leaving page right away.
+
 ### CSS class transitions
 
 ```tsx
