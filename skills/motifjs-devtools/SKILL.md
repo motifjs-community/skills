@@ -24,7 +24,7 @@ For the app side of MotifJS (components, reactivity, the core devtools contract)
 ## Before you start
 
 - The core must have the extension methods of the devtools contract (`readExtensionPanels`): `@motifx/core`
-  1.2.0-rc.24 or later. On an older core only `describe()` shows, as a value tree.
+  2.0.0 or later. On an older core only `describe()` shows, as a value tree.
 - Devtools are on only after `app.useDevelopment(true)`. Registration costs nothing while they are off;
   `describe`, `inspect`, `sources`, `commands` and a `panels` function run only when the panel asks.
 - `@motifx-community/devtools` is a type-only import (`PanelMetadata`, `Widget`, every widget type). Nothing of it

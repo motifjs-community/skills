@@ -103,8 +103,8 @@ The bug below is invented. It only shows the level of detail an issue needs.
 **Title:** [core] `x-display` stops reacting after the component is detached and added back
 
 ### Versions
-- @motifx/core: 1.2.0
-- @motifx/compiler: 1.2.0
+- @motifx/core: 2.0.0
+- @motifx/compiler: 2.0.0
 - Bundler: Vite 6.3.5
 - TypeScript: 5.6.3
 - Runtime: Chrome 141
